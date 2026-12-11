@@ -175,3 +175,22 @@ Everything is in `app/store/play/out/`, rendered by `python3 app/store/play/rend
 1. Create the closed testing track and add testers as an email list or a Google Group. A group is easier to share from social media: people join the group, then open the opt-in link.
 2. Set the feedback channel to the contact email.
 3. Publish the build from internal testing to closed testing. The 14-day clock counts from when each tester opts in, so recruit at least 12 early and add a few spares.
+4. Testers open the opt-in link (`https://play.google.com/apps/testing/com.nousdeux.android`) and tap « Devenir testeur » first. The store page link shows "Not found" until they have, and a change to the tester lists can take a few hours to reach them.
+
+## Production access
+
+Requested on 2026-12-11 at 16:14 Paris, once the Dashboard ticked all three conditions (a published closed test, 12 testers, 14 days). Google says the review takes seven days or less and emails the account owner. After approval, production still needs its own release (promote a build to « Production »).
+
+The questionnaire has three steps, 300 characters per text answer. What was sent, approved by Thomas:
+
+| Question | Answer |
+| --- | --- |
+| How did you recruit testers? | Through a Google Group we shared with friends, family and couples we know, linked from the beta page on our website (nous-deux.app/beta). From 25 November we also used Testers Community, a free test-for-test exchange between developers. We did not use a paid testing service. |
+| How easy was it? | Difficult (« Difficile ») |
+| Tester engagement | Couples who know us used the app as intended: paired phones, little notes, shared calendar and lists, cycle and pill tracking. Exchange testers mostly tried it alone, so they saw sign-in and solo screens but rarely paired. Real users install it as a couple, so shared features should see more use. |
+| Feedback and how it was collected | Collected via the in-app Send feedback button (opens email), the test's feedback address, direct messages and crash reports in our own GlitchTip. Testers asked for notes that open from the notification and stay on screen, their own words in notes, a centred note on small screens and month swiping. |
+| Intended audience | Adults in a relationship (the app is rated 18+), living together or apart, who want a private space for the two of them. The app is in English and French. |
+| Value for users | One private space for two: a shared calendar that can follow each phone's calendar, little notes, shared lists, a countdown to the next plan, cycle and pill tracking shared only by choice, and live location only when turned on. Free, no ads, data hosted in Germany. |
+| Installs in the first year | 0 to 10,000 |
+| Changes made from the test | Builds 21 to 30 shipped during the test: notes open from their notification and stay until answered, users write their own notes, layout fixes for small screens, Android fixes for phone calendar import and reminders in release builds, crash fixes from GlitchTip, and an in-app Send feedback button. |
+| Why it is ready | Testers' reports are fixed. Play's Android vitals show no crash or ANR over the last 28 days, and our GlitchTip has no unresolved issue. Every release runs the automated tests (762 in build 30). The app has in-app account deletion, a privacy policy, and the findings of a security review are fixed. |
