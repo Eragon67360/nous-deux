@@ -53,7 +53,9 @@ Export compliance: `ITSAppUsesNonExemptEncryption` is `false` in `Info.plist` (H
 
 ## App Store product page
 
-Filled on 2026-11-17 for version « 1.0 » (not submitted, no build yet). French is the primary language; English (United States) was added then, with its own name, subtitle, texts and screenshots.
+Filled on 2026-11-17 for version « 1.0 ». French is the primary language; English (United States) was added then, with its own name, subtitle, texts and screenshots.
+
+**First submission (2026-12-11, 16:25 Paris):** Thomas chose to launch as 0.3.6 rather than wait for a 1.0.0 build, so the version page was renamed « 0.3.6 » (Apple requires it to match the build's version), TestFlight build 30 attached, « Publier cette version manuellement » chosen, and the version sent to App Review (« En attente de vérification »). Once Apple approves, nothing goes live until someone presses the release button on the version page.
 
 ### App Information (all versions)
 
@@ -152,8 +154,10 @@ Apple's questionnaire (7 steps) computed **13+**; it is raised to **18+** (« Re
 | Unrestricted web access | No | Only fixed links (guide sources, policy) |
 | User-generated content, social networking | No | Nothing is distributed beyond the one partner |
 | Messaging and chat | **Yes** | Little notes, written ones included, go between the two partners |
+| Shared location (« Position partagée », added by Apple, answered 2026-12-11) | **Yes** | Live location between the two partners, only while it is turned on |
 | Advertising | No | |
 | Profanity, horror, alcohol/tobacco/drugs | None | |
+| Dating and relationships (« Rencontres et relations », added by Apple, answered 2026-12-11) | No | Apple means profiles, matching or connecting people for romance. The app only links two people who already know each other, through a code |
 | Medical or treatment information | **Infrequent** | The cycle guide gives care advice and "see a doctor if…", no diagnosis |
 | Health or wellness topics | **Yes** | The cycle guide and the weekly tips |
 | Mature or suggestive themes | **Infrequent** | A couple's app with links to sexual and reproductive health sources; rated up rather than down |
@@ -163,9 +167,9 @@ Apple's questionnaire (7 steps) computed **13+**; it is raised to **18+** (« Re
 
 - **Content rights:** "Yes, it contains third-party content and I have the rights": the map shows OpenFreeMap tiles built from OpenStreetMap (ODbL), credited in MapLibre's « ⓘ » button.
 - **Availability:** 174 countries or regions, all but mainland China, which needs a security assessment and an AI-content declaration (« Conformité de l'app »). New countries are added automatically.
-- **Version:** left at Apple's default « 1.0 » with no build. Thomas plans to ship the App Store release as 1.0.0 once the app is ready (2026-11-17); the build number freeze at 0.3.6 ends then.
+- **Version:** « 0.3.6 » since 2026-12-11 (see the first submission above). The build number freeze at 0.3.6 still holds until 1.0.0.
 - **App Review information:** contact and both review accounts entered by Thomas.
-- **Conformité de l'app:** the Digital Services Act trader information is still to configure. It is account-wide (the same Apple team holds Le Bon Tempérament's apps), so it is Thomas's. No medical-device declaration is needed (category Lifestyle, medical information "infrequent").
+- **Conformité de l'app:** the Digital Services Act status is set: the developer declared themself a non-trader for this app (seen 2026-12-11). It is account-wide (the same Apple team holds Le Bon Tempérament's apps), so changing it is Thomas's. No medical-device declaration is needed (category Lifestyle, medical information "infrequent").
 
 ## App Privacy
 
