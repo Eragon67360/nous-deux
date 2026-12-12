@@ -95,9 +95,9 @@ class _CalendarHomeScreenState extends ConsumerState<CalendarHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final eventsAsync = ref.watch(calendarEventsProvider);
-    final currentUserId = ref.watch(currentUserProvider).valueOrNull?.id;
-    final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final currentUserId = ref.watch(currentUserProvider).value?.id;
+    final partnerProfile = ref.watch(partnerProfileProvider).value;
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final partnerName = partnerProfile?.username?.trim().isNotEmpty == true
         ? partnerProfile!.username!.trim()
         : calendarPartner(lang);
@@ -242,9 +242,8 @@ class _CalendarHomeScreenState extends ConsumerState<CalendarHomeScreen> {
     CalendarEventEntity event,
     String partnerName,
   ) {
-    final lang = ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
-    final mine =
-        event.createdBy == ref.read(currentUserProvider).valueOrNull?.id;
+    final lang = ref.read(myProfileProvider).value?.language ?? 'fr';
+    final mine = event.createdBy == ref.read(currentUserProvider).value?.id;
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -258,7 +257,7 @@ class _CalendarHomeScreenState extends ConsumerState<CalendarHomeScreen> {
   }
 
   void _confirmDelete(BuildContext context, CalendarEventEntity event) {
-    final lang = ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.read(myProfileProvider).value?.language ?? 'fr';
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(

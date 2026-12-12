@@ -25,11 +25,11 @@ class PillSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final today = ref.watch(pillTodayProvider);
     if (today == null) return const SizedBox.shrink();
     if (today.state == PillTodayState.notTracking) {
-      final offered = ref.watch(pillSetupOfferedProvider).valueOrNull ?? false;
+      final offered = ref.watch(pillSetupOfferedProvider).value ?? false;
       if (!offered) return const SizedBox.shrink();
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -282,8 +282,7 @@ class _PackGrid extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final schedule = settings.schedule;
     final days = {
-      for (final i in ref.watch(pillWeekProvider).valueOrNull ?? const [])
-        i.day: i,
+      for (final i in ref.watch(pillWeekProvider).value ?? const []) i.day: i,
     };
     final first = DateTime(
       today.year,
@@ -375,8 +374,7 @@ class _ThisWeek extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final days = {
-      for (final i in ref.watch(pillWeekProvider).valueOrNull ?? const [])
-        i.day: i,
+      for (final i in ref.watch(pillWeekProvider).value ?? const []) i.day: i,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -424,7 +422,7 @@ class PartnerPillLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(partnerPillLiveProvider);
-    final p = ref.watch(partnerPillTodayProvider).valueOrNull;
+    final p = ref.watch(partnerPillTodayProvider).value;
     if (p == null || !p.tracking || !p.expected) return const SizedBox.shrink();
     final theme = Theme.of(context);
     final takenAt = p.takenAt;

@@ -13,7 +13,7 @@ class NoteWordsController extends AsyncNotifier<NoteWords> {
     return NoteWords.decode(prefs.getString(noteWordsKey));
   }
 
-  NoteWords get _current => state.valueOrNull ?? NoteWords.defaults();
+  NoteWords get _current => state.value ?? NoteWords.defaults();
 
   Future<void> _save(NoteWords words) async {
     state = AsyncData(words);
@@ -52,7 +52,7 @@ class OwnStatesController extends AsyncNotifier<OwnStates> {
     return OwnStates.decode(prefs.getString(ownStatesKey));
   }
 
-  OwnStates get _current => state.valueOrNull ?? const OwnStates([]);
+  OwnStates get _current => state.value ?? const OwnStates([]);
 
   Future<void> _save(OwnStates states) async {
     state = AsyncData(states);

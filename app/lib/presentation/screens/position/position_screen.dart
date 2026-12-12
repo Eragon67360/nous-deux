@@ -158,7 +158,7 @@ class _PositionScreenState extends ConsumerState<PositionScreen> {
     super.dispose();
   }
 
-  String _lang() => ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+  String _lang() => ref.read(myProfileProvider).value?.language ?? 'fr';
 
   Future<void> _reload() async {
     final myLocation = await ref.read(myLocationSharingProvider.future);
@@ -211,7 +211,7 @@ class _PositionScreenState extends ConsumerState<PositionScreen> {
       next,
     ) {
       if (!mounted) return;
-      final isSharing = next.valueOrNull?.isSharing ?? false;
+      final isSharing = next.value?.isSharing ?? false;
       if (isSharing) {
         _locationUpdates.start();
       } else {
@@ -219,11 +219,11 @@ class _PositionScreenState extends ConsumerState<PositionScreen> {
       }
     });
 
-    final hasPartner = partnerAsync.valueOrNull != null;
-    final myLocation = myLocationAsync.valueOrNull;
-    final partnerLocation = partnerLocationAsync.valueOrNull;
-    final myProfile = profileAsync.valueOrNull;
-    final partnerProfile = partnerAsync.valueOrNull;
+    final hasPartner = partnerAsync.value != null;
+    final myLocation = myLocationAsync.value;
+    final partnerLocation = partnerLocationAsync.value;
+    final myProfile = profileAsync.value;
+    final partnerProfile = partnerAsync.value;
 
     if (!hasPartner) {
       return _buildScaffold(
@@ -363,7 +363,8 @@ class _PositionScreenState extends ConsumerState<PositionScreen> {
                 onCenterPartner: (_mapSupported && partnerPos != null)
                     ? () => _centerCameraOn(partnerPos)
                     : null,
-                onFitBoth: (_mapSupported && myPos != null && partnerPos != null)
+                onFitBoth:
+                    (_mapSupported && myPos != null && partnerPos != null)
                     ? () => _fitBoth(myPos, partnerPos)
                     : null,
                 lang: _lang(),
@@ -402,8 +403,8 @@ class _PositionScreenState extends ConsumerState<PositionScreen> {
   /// First view once the map is up: both people when there are two
   /// positions, otherwise me up close.
   void _onMapReady() {
-    final mine = ref.read(myLocationSharingProvider).valueOrNull;
-    final theirs = ref.read(partnerLocationSharingProvider).valueOrNull;
+    final mine = ref.read(myLocationSharingProvider).value;
+    final theirs = ref.read(partnerLocationSharingProvider).value;
     final myPos = mine?.hasPosition == true
         ? LatLng(mine!.latitude!, mine.longitude!)
         : null;
@@ -893,9 +894,7 @@ class _FloatingNamesBar extends StatelessWidget {
         else
           const SizedBox(width: 12),
         _AvatarChip(
-          label:
-              partnerProfile?.username ??
-              positionPartnerFallback(lang),
+          label: partnerProfile?.username ?? positionPartnerFallback(lang),
           url: partnerProfile?.avatarUrl,
           isActive: partnerPos != null,
           onTap: onCenterPartner,
@@ -966,4 +965,3 @@ class _MapPhoneOnly extends StatelessWidget {
     return Center(child: Text(positionMapPhoneOnly(lang)));
   }
 }
-

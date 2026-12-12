@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:nousdeux/core/l10n/app_languages.dart';

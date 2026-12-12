@@ -28,7 +28,7 @@ class _MyWordsScreenState extends ConsumerState<MyWordsScreen> {
     super.dispose();
   }
 
-  String get _lang => ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+  String get _lang => ref.read(myProfileProvider).value?.language ?? 'fr';
 
   void _say(String message) {
     ScaffoldMessenger.of(context)
@@ -57,8 +57,8 @@ class _MyWordsScreenState extends ConsumerState<MyWordsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
-    final words = ref.watch(noteWordsProvider).valueOrNull;
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
+    final words = ref.watch(noteWordsProvider).value;
     final quiet = theme.textTheme.bodyMedium?.copyWith(
       color: scheme.onSurfaceVariant,
     );

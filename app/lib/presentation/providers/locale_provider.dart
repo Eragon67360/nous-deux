@@ -16,7 +16,7 @@ final deviceLanguageProvider = Provider<String>((ref) {
 /// otherwise the phone's (splash, auth, onboarding).
 final appLocaleProvider = Provider<Locale>((ref) {
   final profileAsync = ref.watch(myProfileProvider);
-  final lang = profileAsync.valueOrNull?.language;
+  final lang = profileAsync.value?.language;
   if (AppLanguages.isSupported(lang)) return Locale(lang!);
   return Locale(AppLanguages.forDevice(ui.PlatformDispatcher.instance.locale));
 });

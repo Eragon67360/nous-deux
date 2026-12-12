@@ -26,7 +26,7 @@ final pingRepositoryProvider = Provider<PingRepository>((ref) {
 
 /// Both people's latest little note, live. Empty until paired.
 final couplePingsProvider = StreamProvider<List<PingEntity>>((ref) {
-  final couple = ref.watch(myCoupleProvider).valueOrNull;
+  final couple = ref.watch(myCoupleProvider).value;
   if (couple == null || !couple.isPaired) return Stream.value(const []);
   return ref.watch(pingRepositoryProvider).watchPings();
 });
@@ -45,22 +45,19 @@ PingEntity? latestPing(
 }
 
 PingEntity? _latestWhere(Ref ref, bool Function(String senderId) test) {
-  return latestPing(
-    ref.watch(couplePingsProvider).valueOrNull ?? const [],
-    test,
-  );
+  return latestPing(ref.watch(couplePingsProvider).value ?? const [], test);
 }
 
 /// The partner's latest note, if any.
 final partnerLastPingProvider = Provider<PingEntity?>((ref) {
-  final me = ref.watch(currentUserProvider).valueOrNull?.id;
+  final me = ref.watch(currentUserProvider).value?.id;
   if (me == null) return null;
   return _latestWhere(ref, (sender) => sender != me);
 });
 
 /// My latest note, if any (for the 30-second limit).
 final myLastPingProvider = Provider<PingEntity?>((ref) {
-  final me = ref.watch(currentUserProvider).valueOrNull?.id;
+  final me = ref.watch(currentUserProvider).value?.id;
   if (me == null) return null;
   return _latestWhere(ref, (sender) => sender == me);
 });
@@ -68,7 +65,7 @@ final myLastPingProvider = Provider<PingEntity?>((ref) {
 /// The day the relationship started: the stored day, else the day the
 /// couple was created. Null until paired.
 final togetherSinceProvider = Provider<DateTime?>((ref) {
-  final couple = ref.watch(myCoupleProvider).valueOrNull;
+  final couple = ref.watch(myCoupleProvider).value;
   if (couple == null || !couple.isPaired) return null;
   if (couple.togetherSince != null) return couple.togetherSince;
   final created = couple.createdAt;
@@ -78,6 +75,6 @@ final togetherSinceProvider = Provider<DateTime?>((ref) {
 /// Countdown events still to come, soonest first.
 final upcomingCountdownsProvider = Provider<List<CalendarEventEntity>>((ref) {
   ref.watch(minuteTickProvider);
-  final events = ref.watch(calendarEventsProvider).valueOrNull ?? const [];
+  final events = ref.watch(calendarEventsProvider).value ?? const [];
   return upcomingCountdowns(events, ref.watch(clockProvider)());
 });

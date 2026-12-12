@@ -21,7 +21,7 @@ class AppInfoScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final theme = Theme.of(context);
 
     return Scaffold(

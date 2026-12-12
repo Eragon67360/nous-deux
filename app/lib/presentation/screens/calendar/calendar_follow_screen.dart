@@ -115,9 +115,9 @@ class _CalendarFollowScreenState extends ConsumerState<CalendarFollowScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final me = ref.watch(myProfileProvider).valueOrNull;
+    final me = ref.watch(myProfileProvider).value;
     final lang = me?.language ?? 'fr';
-    final partner = ref.watch(partnerProfileProvider).valueOrNull;
+    final partner = ref.watch(partnerProfileProvider).value;
     final partnerName = partner?.username?.trim().isNotEmpty == true
         ? partner!.username!.trim()
         : calendarPartner(lang);

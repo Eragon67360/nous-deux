@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1195,14 +1196,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String cycleSelfTip(String phase) {
     String _temp0 = intl.Intl.selectLogic(phase, {
-      'menstrual':
-          'Chaleur, repos et eau aident souvent pendant les règles. Des douleurs qui vous empêchent de vivre normalement méritent un avis médical.',
-      'follicular':
-          'L\'énergie remonte souvent après les règles : un bon moment pour ce qui demande de l\'élan.',
-      'ovulation':
-          'Autour de l\'ovulation, beaucoup se sentent en forme. Une petite gêne d\'un côté du ventre peut aussi arriver.',
-      'luteal':
-          'En fin de cycle, sommeil plus léger et énergie plus basse sont fréquents. Rien d\'anormal.',
+      'menstrual': 'Chaleur, repos et eau aident souvent pendant les règles. Des douleurs qui vous empêchent de vivre normalement méritent un avis médical.',
+      'follicular': 'L\'énergie remonte souvent après les règles : un bon moment pour ce qui demande de l\'élan.',
+      'ovulation': 'Autour de l\'ovulation, beaucoup se sentent en forme. Une petite gêne d\'un côté du ventre peut aussi arriver.',
+      'luteal': 'En fin de cycle, sommeil plus léger et énergie plus basse sont fréquents. Rien d\'anormal.',
       'other': '',
     });
     return '$_temp0';
@@ -1256,8 +1253,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String cyclePartnerTip1(String phase) {
     String _temp0 = intl.Intl.selectLogic(phase, {
-      'menstrual':
-          'Proposer la bouillotte ou une tisane, sans attendre qu\'on la demande.',
+      'menstrual': 'Proposer la bouillotte ou une tisane, sans attendre qu\'on la demande.',
       'follicular':
           'L\'énergie revient souvent : bon moment pour une sortie à deux.',
       'ovulation':
@@ -1273,8 +1269,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(phase, {
       'menstrual': 'Alléger la journée : prendre les courses ou le dîner.',
       'follicular': 'Proposer un projet que vous repoussez depuis un moment.',
-      'ovulation':
-          'Une petite gêne au bas du ventre peut arriver ; demandez simplement comment ça va.',
+      'ovulation': 'Une petite gêne au bas du ventre peut arriver ; demandez simplement comment ça va.',
       'luteal': 'Proposer plutôt que demander : « Je m\'occupe du dîner ? »',
       'other': '',
     });
@@ -1287,8 +1282,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'menstrual': 'Demander « De quoi tu as besoin ? » plutôt que deviner.',
       'follicular': 'Suivre son rythme, sans le pousser.',
       'ovulation': 'Rester à l\'écoute : chaque cycle est différent.',
-      'luteal':
-          'Ne pas tout mettre sur le compte des hormones : écouter ce qui est dit.',
+      'luteal': 'Ne pas tout mettre sur le compte des hormones : écouter ce qui est dit.',
       'other': '',
     });
     return '$_temp0';

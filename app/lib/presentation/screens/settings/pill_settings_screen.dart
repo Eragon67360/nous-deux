@@ -23,9 +23,9 @@ class PillSettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final settingsAsync = ref.watch(pillSettingsProvider);
-    final partner = ref.watch(partnerProfileProvider).valueOrNull;
+    final partner = ref.watch(partnerProfileProvider).value;
     final name = cyclePartnerName(lang, partner?.username);
     final theme = Theme.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
@@ -39,7 +39,7 @@ class PillSettingsScreen extends ConsumerWidget {
       ref.invalidate(pillSettingsProvider);
     }
 
-    final settings = settingsAsync.valueOrNull;
+    final settings = settingsAsync.value;
     return Scaffold(
       appBar: AppBar(title: Text(pillSettingsTitle(lang))),
       body: settings == null
@@ -216,7 +216,7 @@ class _LockScreenPreview extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final next = planPillReminders(
       settings: settings,
-      intakes: ref.watch(pillWeekProvider).valueOrNull ?? const [],
+      intakes: ref.watch(pillWeekProvider).value ?? const [],
       now: ref.watch(clockProvider)(),
       lang: lang,
     ).where(_isFirstOfDay).firstOrNull;

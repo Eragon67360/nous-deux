@@ -36,7 +36,7 @@ enum CycleRole {
 
 /// Null while my profile loads.
 final myCycleRoleProvider = Provider<CycleRole?>((ref) {
-  final profile = ref.watch(myProfileProvider).valueOrNull;
+  final profile = ref.watch(myProfileProvider).value;
   if (profile == null) return null;
   return switch (profile.tracksCycle) {
     null => CycleRole.unasked,
@@ -47,15 +47,14 @@ final myCycleRoleProvider = Provider<CycleRole?>((ref) {
 
 /// Check-ins of the couple I may read, live; restarts with the couple.
 final cycleCheckinsProvider = StreamProvider<List<CycleCheckinEntity>>((ref) {
-  ref.watch(myCoupleProvider.select((c) => c.valueOrNull?.id));
+  ref.watch(myCoupleProvider.select((c) => c.value?.id));
   return ref.watch(cycleRepositoryProvider).watchCheckins();
 });
 
 CycleStats _statsFor(Ref ref, String? userId) {
   // Keeps "today" current while the tab stays open.
   ref.watch(minuteTickProvider);
-  final logs =
-      ref.watch(periodLogsProvider).valueOrNull ?? const <PeriodLogEntity>[];
+  final logs = ref.watch(periodLogsProvider).value ?? const <PeriodLogEntity>[];
   return CycleStats.from([
     for (final log in logs)
       if (userId != null && log.userId == userId) log,
@@ -64,13 +63,13 @@ CycleStats _statsFor(Ref ref, String? userId) {
 
 /// My cycle, from my own logs.
 final myCycleStatsProvider = Provider<CycleStats>((ref) {
-  return _statsFor(ref, ref.watch(currentUserProvider).valueOrNull?.id);
+  return _statsFor(ref, ref.watch(currentUserProvider).value?.id);
 });
 
 /// My partner's cycle, from the logs they share with me (none while they
 /// don't).
 final partnerCycleStatsProvider = Provider<CycleStats>((ref) {
-  return _statsFor(ref, ref.watch(myProfileProvider).valueOrNull?.partnerId);
+  return _statsFor(ref, ref.watch(myProfileProvider).value?.partnerId);
 });
 
 /// The cycle the guide speaks about: mine if I track, else my partner's
@@ -87,7 +86,7 @@ CycleCheckinEntity? _todayCheckin(Ref ref, String? userId) {
   if (userId == null) return null;
   final now = ref.watch(clockProvider)();
   final today = DateTime(now.year, now.month, now.day);
-  final all = ref.watch(cycleCheckinsProvider).valueOrNull ?? const [];
+  final all = ref.watch(cycleCheckinsProvider).value ?? const [];
   for (final c in all) {
     if (c.userId == userId && c.day == today) return c;
   }
@@ -96,15 +95,12 @@ CycleCheckinEntity? _todayCheckin(Ref ref, String? userId) {
 
 /// What I checked in today.
 final myTodayCheckinProvider = Provider<CycleCheckinEntity?>((ref) {
-  return _todayCheckin(ref, ref.watch(currentUserProvider).valueOrNull?.id);
+  return _todayCheckin(ref, ref.watch(currentUserProvider).value?.id);
 });
 
 /// What my partner checked in today, while they share it.
 final partnerTodayCheckinProvider = Provider<CycleCheckinEntity?>((ref) {
-  return _todayCheckin(
-    ref,
-    ref.watch(myProfileProvider).valueOrNull?.partnerId,
-  );
+  return _todayCheckin(ref, ref.watch(myProfileProvider).value?.partnerId);
 });
 
 /// My private note for a day.
@@ -147,7 +143,7 @@ final partnerReminderSyncProvider = FutureProvider<void>((ref) async {
   if (!await ref.watch(partnerReminderEnabledProvider.future)) return;
   final day = ref.watch(partnerReminderDayProvider);
   final lang = ref.watch(
-    myProfileProvider.select((p) => p.valueOrNull?.language ?? 'fr'),
+    myProfileProvider.select((p) => p.value?.language ?? 'fr'),
   );
   final notifications = ref.watch(localNotificationsProvider);
   if (day == null) {
@@ -168,7 +164,7 @@ final partnerReminderSyncProvider = FutureProvider<void>((ref) async {
 /// shell.
 final partnerCycleSettingsLiveProvider = Provider<void>((ref) {
   final partnerId = ref.watch(
-    myProfileProvider.select((p) => p.valueOrNull?.partnerId),
+    myProfileProvider.select((p) => p.value?.partnerId),
   );
   if (partnerId == null || partnerId.isEmpty) return;
   final channel = ref
@@ -184,7 +180,7 @@ final partnerCycleSettingsLiveProvider = Provider<void>((ref) {
         ),
         callback: (payload) {
           final row = payload.newRecord;
-          final known = ref.read(partnerProfileProvider).valueOrNull;
+          final known = ref.read(partnerProfileProvider).value;
           final cycleSame =
               known != null &&
               row['tracks_cycle'] == known.tracksCycle &&

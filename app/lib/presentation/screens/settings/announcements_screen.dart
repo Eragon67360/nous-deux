@@ -26,7 +26,7 @@ class _AnnouncementsScreenState extends ConsumerState<AnnouncementsScreen> {
   @override
   void initState() {
     super.initState();
-    _seenBefore = ref.read(myProfileProvider).valueOrNull?.announcementsSeenAt;
+    _seenBefore = ref.read(myProfileProvider).value?.announcementsSeenAt;
     // After this frame: providers can't change while the tree builds.
     Future.microtask(_readAndMark);
   }
@@ -50,7 +50,7 @@ class _AnnouncementsScreenState extends ConsumerState<AnnouncementsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final theme = Theme.of(context);
     final messages = ref.watch(announcementsProvider);
 

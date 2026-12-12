@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -51,16 +52,22 @@ void main() {
 
   /// The real [LocationUpdateNotifier] over the test fakes, once signed in.
   Future<LocationUpdateNotifier> notifierFor(TestDeps deps) async {
-    final parent = ProviderContainer(overrides: deps.overrides);
+    final parent = ProviderContainer(
+      retry: noProviderRetry,
+      overrides: deps.overrides,
+    );
     addTearDown(parent.dispose);
     final c = ProviderContainer(
+      retry: noProviderRetry,
       parent: parent,
       overrides: [
         locationUpdateNotifierProvider.overrideWith(LocationUpdateNotifier.new),
       ],
     );
     addTearDown(c.dispose);
-    await c.read(currentUserProvider.future);
+    await (c..listen(currentUserProvider, (_, _) {})).read(
+      currentUserProvider.future,
+    );
     return c.read(locationUpdateNotifierProvider.notifier);
   }
 

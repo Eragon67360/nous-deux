@@ -100,8 +100,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final authAsync = inputs.auth;
       final profileAsync = inputs.profile;
       final authLoading = authAsync.isLoading;
-      final isSignedIn = authAsync.valueOrNull != null;
-      final profile = profileAsync.valueOrNull;
+      final isSignedIn = authAsync.value != null;
+      final profile = profileAsync.value;
       final hasCompletedOnboarding = profile?.hasCompletedOnboarding ?? false;
       final authHasError = authAsync.hasError;
       final profileHasError = profileAsync.hasError;

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -32,6 +33,7 @@ Future<ProviderContainer> _session(
   bool profileLoading = false,
 }) async {
   final container = ProviderContainer(
+    retry: noProviderRetry,
     overrides: [
       ...deps.overrides,
       if (authLoading)
@@ -48,11 +50,15 @@ Future<ProviderContainer> _session(
   container.read(splashAnimationCompleteProvider.notifier).state = splashDone;
   container.listen(myProfileProvider, (_, _) {});
   if (!authLoading) {
-    await container.read(currentUserProvider.future);
+    await (container..listen(currentUserProvider, (_, _) {})).read(
+      currentUserProvider.future,
+    );
     if (!profileLoading) {
       // A profile that can't load is an error the router reads; let it settle.
       try {
-        await container.read(myProfileProvider.future);
+        await (container..listen(myProfileProvider, (_, _) {})).read(
+          myProfileProvider.future,
+        );
       } catch (_) {}
     }
   }
@@ -185,7 +191,9 @@ void main() {
 
       deps.profiles.loadFailure = null;
       c.invalidate(myProfileProvider);
-      await c.read(myProfileProvider.future);
+      await (c..listen(myProfileProvider, (_, _) {})).read(
+        myProfileProvider.future,
+      );
 
       expect(await _redirectFrom(tester, c, AppRoutes.unavailable), '/main');
     });
@@ -198,7 +206,9 @@ void main() {
       deps.profiles.loadFailure = const NetworkFailure();
       c.invalidate(myProfileProvider);
       try {
-        await c.read(myProfileProvider.future);
+        await (c..listen(myProfileProvider, (_, _) {})).read(
+          myProfileProvider.future,
+        );
       } catch (_) {}
 
       expect(await _redirectFrom(tester, c, '/main'), isNull);

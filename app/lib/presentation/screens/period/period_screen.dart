@@ -40,7 +40,7 @@ class _PeriodScreenState extends ConsumerState<PeriodScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final role = ref.watch(myCycleRoleProvider);
 
     return Scaffold(

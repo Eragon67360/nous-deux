@@ -71,7 +71,7 @@ class _CalendarEventFormScreenState
     final title = _titleController.text.trim();
     if (title.isEmpty) return;
     if (_endTime.isBefore(_startTime)) {
-      final lang = ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+      final lang = ref.read(myProfileProvider).value?.language ?? 'fr';
       setState(() => _error = calendarEventEndBeforeStart(lang));
       return;
     }
@@ -120,7 +120,7 @@ class _CalendarEventFormScreenState
   }
 
   String _formatDateTime(BuildContext context, DateTime dt) {
-    final language = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final language = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final locale = AppLanguages.dateLocale(language);
     // The locale's own date and time order (French: 17 nov. 2026 14:05).
     return DateFormat.yMMMd(locale).add_jm().format(dt.toLocal());
@@ -128,7 +128,7 @@ class _CalendarEventFormScreenState
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     return Scaffold(
       appBar: AppBar(
         title: Text(

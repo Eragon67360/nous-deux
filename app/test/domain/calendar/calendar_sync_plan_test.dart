@@ -1,6 +1,6 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
+import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import 'package:nousdeux/domain/calendar/calendar_sync_plan.dart';
 import 'package:nousdeux/domain/calendar/phone_event.dart';

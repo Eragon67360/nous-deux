@@ -18,7 +18,7 @@ final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
 /// session and offers to try again. A refresh that fails after a profile
 /// loaded keeps that profile as the value.
 final myProfileProvider = FutureProvider<ProfileEntity?>((ref) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return null;
   final repo = ref.watch(profileRepositoryProvider);
   final result = await repo.getOrCreateMyProfile();

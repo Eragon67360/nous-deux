@@ -18,7 +18,7 @@ DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);
 
 /// My pill settings, or null when I don't track a pill (or am signed out).
 final pillSettingsProvider = FutureProvider<PillSettings?>((ref) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return null;
   return ref.watch(pillRepositoryProvider).mySettings();
 });
@@ -26,7 +26,7 @@ final pillSettingsProvider = FutureProvider<PillSettings?>((ref) async {
 /// My days of the current pack and of the last seven days, today included
 /// (the pack grid and « Cette semaine »).
 final pillWeekProvider = FutureProvider<List<PillIntake>>((ref) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return const [];
   final settings = await ref.watch(pillSettingsProvider.future);
   final today = _day(ref.watch(clockProvider)());
@@ -148,7 +148,7 @@ final markPillTakenProvider =
 /// What my partner shares about today's pill; nothing without a partner.
 final partnerPillTodayProvider = FutureProvider<PartnerPillToday>((ref) async {
   final partnerId = ref.watch(
-    myProfileProvider.select((p) => p.valueOrNull?.partnerId),
+    myProfileProvider.select((p) => p.value?.partnerId),
   );
   if (partnerId == null || partnerId.isEmpty) return PartnerPillToday.nothing;
   final today = _day(ref.watch(clockProvider)());
@@ -160,7 +160,7 @@ final partnerPillTodayProvider = FutureProvider<PartnerPillToday>((ref) async {
 /// Watched where the line shows.
 final partnerPillLiveProvider = Provider<void>((ref) {
   final partnerId = ref.watch(
-    myProfileProvider.select((p) => p.valueOrNull?.partnerId),
+    myProfileProvider.select((p) => p.value?.partnerId),
   );
   if (partnerId == null || partnerId.isEmpty) return;
   final channel = ref

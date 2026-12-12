@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:nousdeux/core/errors/failures.dart';
@@ -9,10 +8,7 @@ import 'package:nousdeux/data/repositories/auth_repository_impl.dart';
 /// Throws what the auth server answers to a password sign-in.
 class _ThrowingAuth extends AuthRemoteDatasource {
   _ThrowingAuth(this.error)
-    : super(
-        client: SupabaseClient('https://example.test', 'k'),
-        googleSignIn: GoogleSignIn(),
-      );
+    : super(client: SupabaseClient('https://example.test', 'k'));
 
   final Exception error;
 

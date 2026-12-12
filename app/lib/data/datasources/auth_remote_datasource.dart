@@ -9,25 +9,70 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:nousdeux/core/constants/app_constants.dart';
 import 'package:nousdeux/core/utils/apple_nonce.dart';
 
-/// Remote data source for Supabase Auth (phone OTP, Google, Apple, email).
-class AuthRemoteDatasource {
-  AuthRemoteDatasource({SupabaseClient? client, GoogleSignIn? googleSignIn})
-    : _client = client ?? Supabase.instance.client,
-      _googleSignIn = googleSignIn ?? _defaultGoogleSignIn();
+/// The Google sign-in steps this source needs, so tests can stand in for
+/// the plugin (google_sign_in 7 is a singleton that can't be subclassed).
+abstract class GoogleAuth {
+  /// The Google ID token, or null when the person closed the sheet.
+  Future<String?> idToken();
+  Future<void> signOut();
+  Future<void> disconnect();
+}
 
-  final SupabaseClient _client;
-  final GoogleSignIn _googleSignIn;
+/// [GoogleAuth] through the google_sign_in plugin.
+class PluginGoogleAuth implements GoogleAuth {
+  PluginGoogleAuth({GoogleSignIn? signIn})
+    : _signIn = signIn ?? GoogleSignIn.instance;
 
-  /// Without the web client id, Android returns no ID token at all.
-  static GoogleSignIn _defaultGoogleSignIn() {
+  final GoogleSignIn _signIn;
+  static Future<void>? _initialized;
+
+  /// The plugin takes its client ids once per launch. Without the web client
+  /// id, Android returns no ID token at all.
+  Future<void> _ready() {
     String? orNull(String v) => v.isEmpty ? null : v;
-    return GoogleSignIn(
+    return _initialized ??= _signIn.initialize(
       clientId: defaultTargetPlatform == TargetPlatform.iOS
           ? orNull(AppConstants.googleIosClientId)
           : null,
       serverClientId: orNull(AppConstants.googleWebClientId),
     );
   }
+
+  @override
+  Future<String?> idToken() async {
+    await _ready();
+    try {
+      final account = await _signIn.authenticate();
+      final token = account.authentication.idToken;
+      if (token == null) throw AuthException('No Google ID token');
+      return token;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> signOut() async {
+    await _ready();
+    await _signIn.signOut();
+  }
+
+  @override
+  Future<void> disconnect() async {
+    await _ready();
+    await _signIn.disconnect();
+  }
+}
+
+/// Remote data source for Supabase Auth (phone OTP, Google, Apple, email).
+class AuthRemoteDatasource {
+  AuthRemoteDatasource({SupabaseClient? client, GoogleAuth? googleAuth})
+    : _client = client ?? Supabase.instance.client,
+      _googleAuth = googleAuth ?? PluginGoogleAuth();
+
+  final SupabaseClient _client;
+  final GoogleAuth _googleAuth;
 
   User? get currentUser => _client.auth.currentUser;
 
@@ -57,14 +102,14 @@ class AuthRemoteDatasource {
 
   /// Sign in with Google: get ID token and pass to Supabase.
   Future<AuthResponse> signInWithGoogle() async {
-    final googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) {
-      throw AuthException('Google sign-in cancelled');
+    final String? idToken;
+    try {
+      idToken = await _googleAuth.idToken();
+    } on GoogleSignInException catch (e) {
+      throw AuthException(e.description ?? e.code.name);
     }
-    final googleAuth = await googleUser.authentication;
-    final idToken = googleAuth.idToken;
     if (idToken == null) {
-      throw AuthException('No Google ID token');
+      throw AuthException('Google sign-in cancelled');
     }
     return _client.auth.signInWithIdToken(
       provider: OAuthProvider.google,
@@ -128,7 +173,7 @@ class AuthRemoteDatasource {
   /// services) must not keep the session either.
   Future<void> signOut() async {
     try {
-      await _googleSignIn.signOut();
+      await _googleAuth.signOut();
     } catch (e) {
       debugPrint('Google sign-out failed, signing out anyway: $e');
     }
@@ -158,7 +203,7 @@ class AuthRemoteDatasource {
     // The account is gone: from here on, nothing may stop the sign-out.
     try {
       // Revokes the app's Google access, so a new sign-in asks again.
-      await _googleSignIn.disconnect();
+      await _googleAuth.disconnect();
     } catch (_) {
       // Not signed in with Google on this phone.
     }

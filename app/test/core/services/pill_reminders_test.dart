@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:nousdeux/core/utils/provider_retry.dart';
+import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:nousdeux/core/services/local_notifications.dart';
@@ -316,10 +317,17 @@ void main() {
 
   group('kept up to date on the phone', () {
     Future<(TestDeps, ProviderContainer)> start(TestDeps deps) async {
-      final c = ProviderContainer(overrides: deps.overrides);
+      final c = ProviderContainer(
+        retry: noProviderRetry,
+        overrides: deps.overrides,
+      );
       addTearDown(c.dispose);
-      await c.read(currentUserProvider.future);
-      await c.read(myProfileProvider.future);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      await (c..listen(myProfileProvider, (_, _) {})).read(
+        myProfileProvider.future,
+      );
       return (deps, c);
     }
 
@@ -334,7 +342,9 @@ void main() {
         title: 'old',
         body: 'old',
       );
-      await c.read(pillReminderSyncProvider.future);
+      await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+        pillReminderSyncProvider.future,
+      );
       expect(deps.notifications.cancelled, contains(pillReminderFirstId + 40));
       expect(
         deps.notifications.scheduled.values.where((n) => n.title == 'old'),
@@ -353,20 +363,30 @@ void main() {
           ),
         );
         // The settings came with UTC; the phone is in Paris.
-        await c.read(pillReminderSyncProvider.future);
-        await c.read(pillReminderSyncProvider.future);
+        await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+          pillReminderSyncProvider.future,
+        );
+        await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+          pillReminderSyncProvider.future,
+        );
         expect(deps.pill.savedZones, ['Europe/Paris']);
         // Only the zone: the cached settings may be older than the row.
         expect(deps.pill.savedSettings, isEmpty);
         expect(deps.notifications.scheduled, isNotEmpty);
         // A resume reloads the days; the zone is not saved again.
         c.invalidate(pillWeekProvider);
-        await c.read(pillReminderSyncProvider.future);
+        await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+          pillReminderSyncProvider.future,
+        );
         expect(deps.pill.savedZones, ['Europe/Paris']);
         final before = deps.notifications.cancelled.length;
         c.read(localZoneProvider.notifier).state = 'America/New_York';
-        await c.read(pillReminderSyncProvider.future);
-        await c.read(pillReminderSyncProvider.future);
+        await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+          pillReminderSyncProvider.future,
+        );
+        await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+          pillReminderSyncProvider.future,
+        );
         expect(deps.pill.savedZones, ['Europe/Paris', 'America/New_York']);
         expect(deps.notifications.cancelled.length, greaterThan(before));
       },
@@ -380,9 +400,15 @@ void main() {
         ),
       );
       deps.pill.dropZoneWrites = true;
-      await c.read(pillReminderSyncProvider.future);
-      await c.read(pillReminderSyncProvider.future);
-      await c.read(pillReminderSyncProvider.future);
+      await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+        pillReminderSyncProvider.future,
+      );
+      await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+        pillReminderSyncProvider.future,
+      );
+      await (c..listen(pillReminderSyncProvider, (_, _) {})).read(
+        pillReminderSyncProvider.future,
+      );
       expect(deps.pill.savedZones, ['Europe/Paris']);
       expect(deps.notifications.scheduled, isNotEmpty);
     });
@@ -426,7 +452,9 @@ void main() {
         );
       }
       final before = deps.notifications.scheduled.length;
-      await c.read(pillSettingsProvider.future);
+      await (c..listen(pillSettingsProvider, (_, _) {})).read(
+        pillSettingsProvider.future,
+      );
       deps.pill.failSettingsReads = 1;
       // The save succeeds, the read that follows doesn't (weak roaming).
       final sub = c.listen(pillReminderSyncProvider, (_, _) {});
@@ -464,12 +492,16 @@ void main() {
           pillSettings: settings(reminderOn: false),
         ),
       );
-      await off.read(pillReminderSyncProvider.future);
+      await (off..listen(pillReminderSyncProvider, (_, _) {})).read(
+        pillReminderSyncProvider.future,
+      );
       expect(offDeps.notifications.scheduled, isEmpty);
       final (noneDeps, none) = await start(
         TestDeps(now: DateTime(2026, 11, 18, 12)),
       );
-      await none.read(pillReminderSyncProvider.future);
+      await (none..listen(pillReminderSyncProvider, (_, _) {})).read(
+        pillReminderSyncProvider.future,
+      );
       expect(noneDeps.notifications.scheduled, isEmpty);
     });
 

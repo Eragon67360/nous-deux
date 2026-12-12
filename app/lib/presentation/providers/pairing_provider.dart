@@ -11,7 +11,7 @@ final pairingRepositoryProvider = Provider<PairingRepository>((ref) {
 
 /// Current user's couple (if any). Refresh after create/join.
 final myCoupleProvider = FutureProvider<CoupleEntity?>((ref) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return null;
   final repo = ref.watch(pairingRepositoryProvider);
   final result = await repo.getMyCouple();

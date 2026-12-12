@@ -36,8 +36,8 @@ class CycleTodayView extends ConsumerWidget {
     final theme = Theme.of(context);
     final stats = ref.watch(myCycleStatsProvider);
     final couple = ref.watch(myCoupleProvider);
-    final paired = couple.valueOrNull != null;
-    final partner = ref.watch(partnerProfileProvider).valueOrNull;
+    final paired = couple.value != null;
+    final partner = ref.watch(partnerProfileProvider).value;
     final partnerName = cyclePartnerName(lang, partner?.username);
     final partnerStats = ref.watch(partnerCycleStatsProvider);
     final phase = stats.phase;
@@ -85,8 +85,7 @@ class CycleTodayView extends ConsumerWidget {
             lang: lang,
             seenBy: partner == null
                 ? null
-                : ref.watch(myProfileProvider).valueOrNull?.shareCheckins ==
-                      true
+                : ref.watch(myProfileProvider).value?.shareCheckins == true
                 ? cycleSeenBy(lang, partnerName)
                 : cycleSeenByNobody(lang),
             onSeenByTap: () => push(const CycleSharingScreen()),
@@ -229,8 +228,8 @@ class _LogButtons extends ConsumerWidget {
 
   /// My log for the latest period.
   PeriodLogEntity? _latest(WidgetRef ref) {
-    final me = ref.read(currentUserProvider).valueOrNull?.id;
-    final logs = ref.read(periodLogsProvider).valueOrNull ?? const [];
+    final me = ref.read(currentUserProvider).value?.id;
+    final logs = ref.read(periodLogsProvider).value ?? const [];
     for (final log in logs) {
       if (log.userId == me &&
           daysBetween(log.startDate, stats.lastStart!) == 0) {
@@ -377,7 +376,7 @@ class _TodayCheckinState extends ConsumerState<_TodayCheckin> {
               periodSymptomOptionLabel(s, widget.lang).toLowerCase() == lower,
         )
         .firstOrNull;
-    final own = ref.read(ownStatesProvider).valueOrNull ?? const OwnStates([]);
+    final own = ref.read(ownStatesProvider).value ?? const OwnStates([]);
     final value =
         preset ??
         own.items.where((s) => s.toLowerCase() == lower).firstOrNull ??
@@ -441,7 +440,7 @@ class _TodayCheckinState extends ConsumerState<_TodayCheckin> {
     final symptoms = _symptoms ?? {...?saved?.symptoms};
     final mood = _moodTouched ? _mood : saved?.mood;
     final ownSaved =
-        ref.watch(ownStatesProvider).valueOrNull?.items ?? const <String>[];
+        ref.watch(ownStatesProvider).value?.items ?? const <String>[];
     // One's own states: the saved ones, then any picked today that is no
     // longer saved, so it can still be unpicked.
     final own = [
@@ -634,7 +633,7 @@ class _NoteRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final note = ref.watch(cycleNoteProvider(day)).valueOrNull;
+    final note = ref.watch(cycleNoteProvider(day)).value;
     final hasNote = note != null && note.trim().isNotEmpty;
     return InkWell(
       onTap: () => _edit(context, ref, note),

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -22,7 +23,7 @@ void main() {
   };
 
   Future<int?> ask() {
-    final c = ProviderContainer();
+    final c = ProviderContainer(retry: noProviderRetry);
     addTearDown(c.dispose);
     return c.read(playUpdateCheckProvider)();
   }

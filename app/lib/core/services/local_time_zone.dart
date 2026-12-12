@@ -1,10 +1,13 @@
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
+import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 // The phone's time zone for everything planned on the clock (pill and
 // period reminders) and read from the phone calendars.
 
+/// The full database (timezone 0.11's `latest` drops aliases such as "UTC",
+/// "GMT" or "Asia/Calcutta", which phones still report).
+///
 /// Loads the time zone database, once: loading it again resets `tz.local`
 /// to UTC. Packages that offer to load it themselves (device_calendar) are
 /// told not to.

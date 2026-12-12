@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 
 import 'package:nousdeux/core/constants/period_education.dart';
 import 'package:nousdeux/presentation/providers/cycle_provider.dart';
@@ -16,15 +17,26 @@ void main() {
 
   /// A container over [deps] with the cycle providers loaded.
   Future<ProviderContainer> load(TestDeps deps) async {
-    final container = ProviderContainer(overrides: deps.overrides);
+    final container = ProviderContainer(
+      retry: noProviderRetry,
+      overrides: deps.overrides,
+    );
     addTearDown(container.dispose);
     container.listen(myCycleStatsProvider, (_, _) {});
     container.listen(partnerCycleStatsProvider, (_, _) {});
     container.listen(cycleCheckinsProvider, (_, _) {});
-    await container.read(myProfileProvider.future);
-    await container.read(partnerProfileProvider.future);
-    await container.read(periodLogsProvider.future);
-    await container.read(cycleCheckinsProvider.future);
+    await (container..listen(myProfileProvider, (_, _) {})).read(
+      myProfileProvider.future,
+    );
+    await (container..listen(partnerProfileProvider, (_, _) {})).read(
+      partnerProfileProvider.future,
+    );
+    await (container..listen(periodLogsProvider, (_, _) {})).read(
+      periodLogsProvider.future,
+    );
+    await (container..listen(cycleCheckinsProvider, (_, _) {})).read(
+      cycleCheckinsProvider.future,
+    );
     return container;
   }
 
@@ -44,6 +56,7 @@ void main() {
   group('myCycleRoleProvider', () {
     test('is null while my profile loads', () {
       final container = ProviderContainer(
+        retry: noProviderRetry,
         overrides: [
           myProfileProvider.overrideWith(
             (ref) => Future.delayed(const Duration(days: 1)),
@@ -143,7 +156,9 @@ void main() {
         'share_cycle': false,
         'share_checkins': true,
       });
-      await c.read(periodLogsProvider.future);
+      await (c..listen(periodLogsProvider, (_, _) {})).read(
+        periodLogsProvider.future,
+      );
 
       expect(deps.period.watchCalls, before + 1);
     });
@@ -161,7 +176,9 @@ void main() {
         'share_checkins': true,
         'avatar_url': 'new.png',
       });
-      await c.read(periodLogsProvider.future);
+      await (c..listen(periodLogsProvider, (_, _) {})).read(
+        periodLogsProvider.future,
+      );
 
       expect(deps.period.watchCalls, before);
     });
@@ -171,7 +188,9 @@ void main() {
       final c = await load(deps);
       c.listen(partnerCycleSettingsLiveProvider, (_, _) {});
       c.listen(partnerProfileProvider, (_, _) {});
-      await c.read(partnerProfileProvider.future);
+      await (c..listen(partnerProfileProvider, (_, _) {})).read(
+        partnerProfileProvider.future,
+      );
       final before = deps.period.watchCalls;
       final syncedAt = DateTime.utc(2026, 11, 17, 15);
       deps.profiles.others[partnerId] = partnerProfile(
@@ -186,8 +205,12 @@ void main() {
         'calendar_sync_device': '00000000-0000-4000-8000-0000000000aa',
         'calendar_synced_at': '2026-11-17T15:00:00+00:00',
       });
-      final partner = await c.read(partnerProfileProvider.future);
-      await c.read(periodLogsProvider.future);
+      final partner = await (c..listen(partnerProfileProvider, (_, _) {})).read(
+        partnerProfileProvider.future,
+      );
+      await (c..listen(periodLogsProvider, (_, _) {})).read(
+        periodLogsProvider.future,
+      );
 
       expect(partner?.calendarSyncedAt, syncedAt);
       expect(deps.period.watchCalls, before);

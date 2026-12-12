@@ -21,12 +21,12 @@ import 'package:nousdeux/presentation/providers/own_words_provider.dart';
 import 'package:nousdeux/presentation/providers/profile_provider.dart';
 
 // --- Avatar Controller ---
-class AvatarController extends AutoDisposeAsyncNotifier<void> {
+class AvatarController extends AsyncNotifier<void> {
   @override
   Future<void> build() async {}
 
   Future<void> pickAndUploadAvatar(BuildContext context) async {
-    final userId = ref.read(currentUserProvider).valueOrNull?.id;
+    final userId = ref.read(currentUserProvider).value?.id;
     if (userId == null) return;
 
     state = const AsyncLoading();
@@ -110,7 +110,7 @@ final permissionsProvider =
     });
 
 // --- Calendar Preferences Controller ---
-class CalendarPrefsController extends AutoDisposeAsyncNotifier<bool> {
+class CalendarPrefsController extends AsyncNotifier<bool> {
   @override
   Future<bool> build() async {
     final prefs = await SharedPreferences.getInstance();

@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -10,16 +9,22 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:nousdeux/data/datasources/auth_remote_datasource.dart';
 
 /// Google sign-in that fails to sign out, as it does without Play services.
-class _FailingGoogleSignIn extends GoogleSignIn {
+class _FailingGoogleSignIn extends _QuietGoogleSignIn {
   @override
-  Future<GoogleSignInAccount?> signOut() async =>
+  Future<void> signOut() async =>
       throw PlatformException(code: 'sign_out_failed');
 }
 
 /// Google sign-in that signs out without a platform channel.
-class _QuietGoogleSignIn extends GoogleSignIn {
+class _QuietGoogleSignIn implements GoogleAuth {
   @override
-  Future<GoogleSignInAccount?> signOut() async => null;
+  Future<String?> idToken() async => null;
+
+  @override
+  Future<void> signOut() async {}
+
+  @override
+  Future<void> disconnect() async {}
 }
 
 /// A client signed in with a stored session (no network needed: a token
@@ -64,7 +69,7 @@ void main() {
 
       await AuthRemoteDatasource(
         client: client,
-        googleSignIn: _QuietGoogleSignIn(),
+        googleAuth: _QuietGoogleSignIn(),
       ).signOut();
 
       expect(client.auth.currentSession, isNull);
@@ -76,7 +81,7 @@ void main() {
 
       await AuthRemoteDatasource(
         client: client,
-        googleSignIn: _FailingGoogleSignIn(),
+        googleAuth: _FailingGoogleSignIn(),
       ).signOut();
 
       expect(client.auth.currentSession, isNull);
@@ -101,7 +106,7 @@ void main() {
 
       await AuthRemoteDatasource(
         client: client,
-        googleSignIn: GoogleSignIn(),
+        googleAuth: _QuietGoogleSignIn(),
       ).saveAppleAuthorization('c-one-time-code');
 
       expect(requests, hasLength(1));

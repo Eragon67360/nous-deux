@@ -32,7 +32,7 @@ const _pagePadding = EdgeInsets.fromLTRB(24, 8, 24, 40);
   }
   final name = cyclePartnerName(
     lang,
-    ref.watch(partnerProfileProvider).valueOrNull?.username,
+    ref.watch(partnerProfileProvider).value?.username,
   );
   return (
     phase: phase,
@@ -43,7 +43,7 @@ const _pagePadding = EdgeInsets.fromLTRB(24, 8, 24, 40);
 }
 
 String _lang(WidgetRef ref) =>
-    ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    ref.watch(myProfileProvider).value?.language ?? 'fr';
 
 /// R4: the guide's contents, with what matters right now on top.
 class GuideScreen extends ConsumerStatefulWidget {
@@ -67,7 +67,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
     final theme = Theme.of(context);
     final lang = _lang(ref);
     final now = _now(ref, lang);
-    final read = ref.watch(guideReadProvider).valueOrNull ?? const {};
+    final read = ref.watch(guideReadProvider).value ?? const {};
     final query = _search.text;
     final chapters = guideChaptersMatching(query, lang);
 

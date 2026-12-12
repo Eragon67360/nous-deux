@@ -22,11 +22,11 @@ class CycleHistoryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final stats = ref.watch(myCycleStatsProvider);
-    final me = ref.watch(currentUserProvider).valueOrNull?.id;
+    final me = ref.watch(currentUserProvider).value?.id;
     final logs = [
-      for (final log in ref.watch(periodLogsProvider).valueOrNull ?? const [])
+      for (final log in ref.watch(periodLogsProvider).value ?? const [])
         if (log.userId == me) log,
     ];
     PeriodLogEntity? logFor(DateTime start) {
@@ -283,7 +283,7 @@ class _Legend extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     Widget item(Color color, String text) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
