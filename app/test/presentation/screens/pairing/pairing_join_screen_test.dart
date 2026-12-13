@@ -112,7 +112,7 @@ void main() {
     );
     container.listen(myCoupleProvider, (_, _) {});
     await tester.pumpAndSettle();
-    expect(container.read(myCoupleProvider).valueOrNull, isNull);
+    expect(container.read(myCoupleProvider).value, isNull);
 
     await tester.enterText(find.byType(TextField), 'abc234');
     await tester.tap(find.text(pairingJoinButton('fr')));
@@ -120,7 +120,7 @@ void main() {
 
     expect(deps.pairing.joinCodes, ['ABC234']);
     expect(router.state.uri.path, '/main');
-    expect(container.read(myCoupleProvider).valueOrNull?.isPaired, isTrue);
+    expect(container.read(myCoupleProvider).value?.isPaired, isTrue);
   });
 
   testWidgets('the back arrow pops', (tester) async {

@@ -81,7 +81,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
       if (launch != null) _onNotificationTap(launch);
     });
     ref.listenManual<AsyncValue<OpenedPush>>(openedPushesProvider, (_, next) {
-      switch (next.valueOrNull) {
+      switch (next.value) {
         case OpenedNotePush(:final note):
           _onOpenedNote(note);
         case OpenedAnnouncementPush():
@@ -139,8 +139,8 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
   /// and a stream restart (couple or account change) sets a new baseline.
   void _onPings(AsyncValue<List<PingEntity>> pings) {
     if (pings.isLoading || !pings.hasValue) return;
-    final me = ref.read(currentUserProvider).valueOrNull?.id;
-    final paired = ref.read(myCoupleProvider).valueOrNull?.isPaired ?? false;
+    final me = ref.read(currentUserProvider).value?.id;
+    final paired = ref.read(myCoupleProvider).value?.isPaired ?? false;
     if (me == null || !paired) {
       _pingBaseline = null;
       return;
@@ -164,7 +164,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
 
   Future<void> _reply(PingKind kind) async {
     final messenger = ScaffoldMessenger.of(context);
-    final lang = ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.read(myProfileProvider).value?.language ?? 'fr';
     final result = await ref.read(pingRepositoryProvider).send(kind);
     if (!mounted) return;
     messenger
@@ -195,7 +195,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
             // Realtime sends the whole row on any update (a calendar sync
             // writes it too): only the change from unpaired is a joining.
             final wasPaired =
-                ref.read(myProfileProvider).valueOrNull?.hasPartner ?? false;
+                ref.read(myProfileProvider).value?.hasPartner ?? false;
             if (!wasPaired &&
                 partnerId != null &&
                 partnerId.toString().isNotEmpty) {
@@ -263,7 +263,7 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     ref.watch(partnerCycleSettingsLiveProvider);
     ref.watch(partnerReminderSyncProvider);
     ref.watch(pillReminderSyncProvider);
-    final userId = ref.watch(currentUserProvider).valueOrNull?.id;
+    final userId = ref.watch(currentUserProvider).value?.id;
     if (userId != null) {
       _subscribeToPartnerJoined(userId);
     } else {
@@ -273,17 +273,17 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen>
     }
 
     final profileAsync = ref.watch(myProfileProvider);
-    final lang = profileAsync.valueOrNull?.language ?? 'fr';
+    final lang = profileAsync.value?.language ?? 'fr';
     // Nous (tab 0) and Position (tab 3) have their own invite; the banner
     // would repeat it.
     final tab = widget.navigationShell.currentIndex;
     final showNoPartnerBubble =
-        profileAsync.valueOrNull != null &&
-        (profileAsync.valueOrNull!.hasPartner == false) &&
+        profileAsync.value != null &&
+        (profileAsync.value!.hasPartner == false) &&
         tab != 0 &&
         tab != 3;
     final incoming = _incomingPing;
-    final partnerName = ref.watch(partnerProfileProvider).valueOrNull?.username;
+    final partnerName = ref.watch(partnerProfileProvider).value?.username;
     final name = (partnerName?.trim().isNotEmpty ?? false)
         ? partnerName!.trim()
         : nousPartnerFallback(lang);

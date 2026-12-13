@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/widgets.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -17,7 +18,10 @@ import '../../helpers/test_app.dart';
 
 void main() {
   ProviderContainer containerFor(TestDeps deps) {
-    final container = ProviderContainer(overrides: deps.overrides);
+    final container = ProviderContainer(
+      retry: noProviderRetry,
+      overrides: deps.overrides,
+    );
     addTearDown(container.dispose);
     return container;
   }
@@ -27,15 +31,29 @@ void main() {
       final deps = TestDeps(myProfile: profile(username: 'Camille'));
       final c = containerFor(deps);
       c.listen(myProfileProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      expect((await c.read(myProfileProvider.future))?.username, 'Camille');
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        (await (c..listen(myProfileProvider, (_, _) {})).read(
+          myProfileProvider.future,
+        ))?.username,
+        'Camille',
+      );
     });
 
     test('is null when signed out, without asking the repository', () async {
       final deps = TestDeps(user: null);
       final c = containerFor(deps);
-      await c.read(currentUserProvider.future);
-      expect(await c.read(myProfileProvider.future), isNull);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        await (c..listen(myProfileProvider, (_, _) {})).read(
+          myProfileProvider.future,
+        ),
+        isNull,
+      );
       expect(deps.profiles.getOrCreateCalls, 0);
     });
 
@@ -44,9 +62,13 @@ void main() {
         ..profiles.loadFailure = const ServerFailure('504');
       final c = containerFor(deps);
       c.listen(myProfileProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
       await expectLater(
-        c.read(myProfileProvider.future),
+        (c..listen(myProfileProvider, (_, _) {})).read(
+          myProfileProvider.future,
+        ),
         throwsA(isA<ProfileUnavailableException>()),
       );
     });
@@ -58,23 +80,44 @@ void main() {
         TestDeps(partner: partnerProfile(username: 'Alex')),
       );
       c.listen(partnerProfileProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      expect((await c.read(partnerProfileProvider.future))?.username, 'Alex');
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        (await (c..listen(partnerProfileProvider, (_, _) {})).read(
+          partnerProfileProvider.future,
+        ))?.username,
+        'Alex',
+      );
     });
 
     test('is null without a partner', () async {
       final c = containerFor(TestDeps());
       c.listen(partnerProfileProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      expect(await c.read(partnerProfileProvider.future), isNull);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        await (c..listen(partnerProfileProvider, (_, _) {})).read(
+          partnerProfileProvider.future,
+        ),
+        isNull,
+      );
     });
 
     test('is null when the partner profile cannot be read', () async {
       // Partner id on my profile, but the repository has no such profile.
       final c = containerFor(TestDeps(myProfile: profile(partner: partnerId)));
       c.listen(partnerProfileProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      expect(await c.read(partnerProfileProvider.future), isNull);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        await (c..listen(partnerProfileProvider, (_, _) {})).read(
+          partnerProfileProvider.future,
+        ),
+        isNull,
+      );
     });
   });
 
@@ -82,14 +125,28 @@ void main() {
     test('returns the couple from the repository', () async {
       final c = containerFor(TestDeps(couple: couple()));
       c.listen(myCoupleProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      expect((await c.read(myCoupleProvider.future))?.id, coupleId);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        (await (c..listen(myCoupleProvider, (_, _) {})).read(
+          myCoupleProvider.future,
+        ))?.id,
+        coupleId,
+      );
     });
 
     test('is null when signed out', () async {
       final c = containerFor(TestDeps(user: null, couple: couple()));
-      await c.read(currentUserProvider.future);
-      expect(await c.read(myCoupleProvider.future), isNull);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        await (c..listen(myCoupleProvider, (_, _) {})).read(
+          myCoupleProvider.future,
+        ),
+        isNull,
+      );
     });
   });
 
@@ -99,8 +156,12 @@ void main() {
         TestDeps(myLocation: location(lat: 48.85, lng: 2.35)),
       );
       c.listen(myLocationSharingProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      final mine = await c.read(myLocationSharingProvider.future);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      final mine = await (c..listen(myLocationSharingProvider, (_, _) {})).read(
+        myLocationSharingProvider.future,
+      );
       expect(mine?.isSharing, isTrue);
       expect(mine?.hasPosition, isTrue);
     });
@@ -113,9 +174,13 @@ void main() {
         ),
       );
       withPartner.listen(partnerLocationSharingProvider, (_, _) {});
-      await withPartner.read(currentUserProvider.future);
+      await (withPartner..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
       expect(
-        (await withPartner.read(partnerLocationSharingProvider.future))?.userId,
+        (await (withPartner..listen(partnerLocationSharingProvider, (_, _) {}))
+                .read(partnerLocationSharingProvider.future))
+            ?.userId,
         partnerId,
       );
 
@@ -123,8 +188,15 @@ void main() {
         TestDeps(partnerLocation: location(userId: partnerId, lat: 1, lng: 2)),
       );
       alone.listen(partnerLocationSharingProvider, (_, _) {});
-      await alone.read(currentUserProvider.future);
-      expect(await alone.read(partnerLocationSharingProvider.future), isNull);
+      await (alone..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      expect(
+        await (alone..listen(partnerLocationSharingProvider, (_, _) {})).read(
+          partnerLocationSharingProvider.future,
+        ),
+        isNull,
+      );
     });
   });
 
@@ -132,22 +204,30 @@ void main() {
     test('follows the profile language once loaded', () async {
       final c = containerFor(TestDeps(myProfile: profile(language: 'en')));
       c.listen(appLocaleProvider, (_, _) {});
-      await c.read(currentUserProvider.future);
-      await c.read(myProfileProvider.future);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      await (c..listen(myProfileProvider, (_, _) {})).read(
+        myProfileProvider.future,
+      );
       expect(c.read(appLocaleProvider), const Locale('en'));
     });
 
     test("falls back to the phone's language without a profile", () async {
       final c = containerFor(TestDeps(user: null));
-      await c.read(currentUserProvider.future);
-      await c.read(myProfileProvider.future);
+      await (c..listen(currentUserProvider, (_, _) {})).read(
+        currentUserProvider.future,
+      );
+      await (c..listen(myProfileProvider, (_, _) {})).read(
+        myProfileProvider.future,
+      );
       final device = ui.PlatformDispatcher.instance.locale;
       expect(c.read(appLocaleProvider), Locale(AppLanguages.forDevice(device)));
     });
   });
 
   test('deviceLanguageProvider maps the device locale to an app language', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(retry: noProviderRetry);
     addTearDown(container.dispose);
     final device = ui.PlatformDispatcher.instance.locale;
     expect(

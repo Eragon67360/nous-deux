@@ -78,7 +78,7 @@ final openedPushesProvider = StreamProvider<OpenedPush>(
 /// Registers FCM token with the profile when the user is signed in.
 /// Call once when the app has ref (e.g. from a ConsumerStatefulWidget).
 Future<void> registerFcmToken(WidgetRef ref) async {
-  final user = ref.read(currentUserProvider).valueOrNull;
+  final user = ref.read(currentUserProvider).value;
   if (user == null) return;
   try {
     final messaging = FirebaseMessaging.instance;

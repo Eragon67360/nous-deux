@@ -54,7 +54,7 @@ class _PairingJoinScreenState extends ConsumerState<PairingJoinScreen> {
   @override
   Widget build(BuildContext context) {
     final lang =
-        ref.watch(myProfileProvider).valueOrNull?.language ??
+        ref.watch(myProfileProvider).value?.language ??
         ref.watch(deviceLanguageProvider) ??
         'fr';
     return Scaffold(

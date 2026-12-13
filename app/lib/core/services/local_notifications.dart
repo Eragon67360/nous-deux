@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 import 'package:nousdeux/core/services/local_time_zone.dart';
@@ -103,7 +104,7 @@ class PluginLocalNotifications implements LocalNotifications {
       notificationCategories: categories,
     );
     await self._plugin.initialize(
-      InitializationSettings(
+      settings: InitializationSettings(
         android: const AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: darwin,
       ),
@@ -140,7 +141,7 @@ class PluginLocalNotifications implements LocalNotifications {
     final self = PluginLocalNotifications._(FlutterLocalNotificationsPlugin());
     await initLocalTimeZone();
     await self._plugin.initialize(
-      const InitializationSettings(
+      settings: const InitializationSettings(
         android: AndroidInitializationSettings('@mipmap/ic_launcher'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
@@ -167,11 +168,11 @@ class PluginLocalNotifications implements LocalNotifications {
     List<LocalAction> actions = const [],
   }) {
     return _plugin.zonedSchedule(
-      id,
-      title,
-      body,
-      at,
-      NotificationDetails(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: at,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           channel.id,
           channel.name,
@@ -192,19 +193,17 @@ class PluginLocalNotifications implements LocalNotifications {
       ),
       payload: payload,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
   @override
-  Future<void> cancel(int id) => _plugin.cancel(id);
+  Future<void> cancel(int id) => _plugin.cancel(id: id);
 
   @override
   Future<void> cancelRange(int from, int to) async {
     final pending = await _plugin.pendingNotificationRequests();
     for (final p in pending) {
-      if (p.id >= from && p.id <= to) await _plugin.cancel(p.id);
+      if (p.id >= from && p.id <= to) await _plugin.cancel(id: p.id);
     }
   }
 }

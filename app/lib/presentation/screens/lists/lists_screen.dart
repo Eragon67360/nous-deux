@@ -21,13 +21,9 @@ class ListsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
-    final partner = ref
-        .watch(partnerProfileProvider)
-        .valueOrNull
-        ?.username
-        ?.trim();
-    final lists = ref.watch(sharedListsProvider).valueOrNull ?? const [];
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
+    final partner = ref.watch(partnerProfileProvider).value?.username?.trim();
+    final lists = ref.watch(sharedListsProvider).value ?? const [];
 
     return Scaffold(
       appBar: AppBar(),

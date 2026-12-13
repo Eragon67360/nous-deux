@@ -19,7 +19,7 @@ final locationRepositoryProvider = Provider<LocationRepository>((ref) {
 final myLocationSharingProvider = FutureProvider<LocationSharingEntity?>((
   ref,
 ) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return null;
   final repo = ref.watch(locationRepositoryProvider);
   final result = await repo.getMyLocationSharing();

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 
 import 'package:nousdeux/domain/entities/pill_entities.dart';
 import 'package:nousdeux/domain/pill/pill_schedule.dart';
@@ -22,18 +23,28 @@ PillSettings settings({DateTime? startedOn, bool reminderOn = true}) =>
     );
 
 Future<ProviderContainer> _container(TestDeps deps) async {
-  final c = ProviderContainer(overrides: deps.overrides);
+  final c = ProviderContainer(
+    retry: noProviderRetry,
+    overrides: deps.overrides,
+  );
   addTearDown(c.dispose);
-  await c.read(currentUserProvider.future);
-  await c.read(myProfileProvider.future);
+  await (c..listen(currentUserProvider, (_, _) {})).read(
+    currentUserProvider.future,
+  );
+  await (c..listen(myProfileProvider, (_, _) {})).read(
+    myProfileProvider.future,
+  );
   return c;
 }
 
 Future<PillToday> _today(TestDeps deps) async {
   final c = await _container(deps);
-  await c.read(pillSettingsProvider.future);
-  await c.read(pillWeekProvider.future);
-  return c.read(pillTodayProvider)!;
+  await (c..listen(pillSettingsProvider, (_, _) {})).read(
+    pillSettingsProvider.future,
+  );
+  await (c..listen(pillWeekProvider, (_, _) {})).read(pillWeekProvider.future);
+  final today = c.read(pillTodayProvider);
+  return today!;
 }
 
 void main() {
@@ -122,13 +133,19 @@ void main() {
       pillSettings: settings(),
     );
     final c = await _container(deps);
-    await c.read(pillSettingsProvider.future);
-    await c.read(pillWeekProvider.future);
+    await (c..listen(pillSettingsProvider, (_, _) {})).read(
+      pillSettingsProvider.future,
+    );
+    await (c..listen(pillWeekProvider, (_, _) {})).read(
+      pillWeekProvider.future,
+    );
     await c.read(markPillTakenProvider)(
       DateTime(2026, 11, 18),
       DateTime(2026, 11, 18, 21, 5),
     );
-    await c.read(pillWeekProvider.future);
+    await (c..listen(pillWeekProvider, (_, _) {})).read(
+      pillWeekProvider.future,
+    );
     expect(deps.pill.takenCalls, [DateTime(2026, 11, 18)]);
     expect(c.read(pillTodayProvider)!.state, PillTodayState.taken);
   });
@@ -151,7 +168,9 @@ void main() {
         ),
       );
       final c = await _container(deps);
-      final p = await c.read(partnerPillTodayProvider.future);
+      final p = await (c..listen(partnerPillTodayProvider, (_, _) {})).read(
+        partnerPillTodayProvider.future,
+      );
       expect(p.takenAt, DateTime(2026, 11, 18, 21, 4));
       expect(deps.pill.partnerDays, [DateTime(2026, 11, 18)]);
     });
@@ -166,7 +185,9 @@ void main() {
       );
       final c = await _container(deps);
       c.listen(partnerPillLiveProvider, (_, _) {});
-      await c.read(partnerPillTodayProvider.future);
+      await (c..listen(partnerPillTodayProvider, (_, _) {})).read(
+        partnerPillTodayProvider.future,
+      );
       final channel = deps.realtime.named('pill-$partnerId');
       expect(channel.table, 'pill_intakes');
       expect(channel.filter?.value, partnerId);
@@ -177,7 +198,9 @@ void main() {
         takenAt: DateTime(2026, 11, 18, 22, 1),
       );
       channel.emitUpdate({'user_id': partnerId});
-      final p = await c.read(partnerPillTodayProvider.future);
+      final p = await (c..listen(partnerPillTodayProvider, (_, _) {})).read(
+        partnerPillTodayProvider.future,
+      );
       expect(p.takenAt, DateTime(2026, 11, 18, 22, 1));
       expect(deps.pill.partnerDays, hasLength(2));
     });
@@ -185,7 +208,9 @@ void main() {
     test('without a partner, nothing is asked', () async {
       final deps = TestDeps(now: DateTime(2026, 11, 18, 22));
       final c = await _container(deps);
-      final p = await c.read(partnerPillTodayProvider.future);
+      final p = await (c..listen(partnerPillTodayProvider, (_, _) {})).read(
+        partnerPillTodayProvider.future,
+      );
       expect(p.tracking, isFalse);
       expect(deps.pill.partnerDays, isEmpty);
     });

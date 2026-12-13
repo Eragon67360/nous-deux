@@ -42,7 +42,7 @@ class _ListDetailScreenState extends ConsumerState<ListDetailScreen> {
     super.dispose();
   }
 
-  String get _lang => ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+  String get _lang => ref.read(myProfileProvider).value?.language ?? 'fr';
 
   void _report(Object? failure) {
     if (failure == null || !mounted) return;
@@ -150,9 +150,9 @@ class _ListDetailScreenState extends ConsumerState<ListDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final listsAsync = ref.watch(sharedListsProvider);
-    final lists = listsAsync.valueOrNull ?? const [];
+    final lists = listsAsync.value ?? const [];
     final list = lists.where((l) => l.id == widget.listId).firstOrNull;
     if (list == null && listsAsync.hasValue && !listsAsync.isLoading) {
       return _gone(lang);
@@ -288,10 +288,10 @@ class _ListDetailScreenState extends ConsumerState<ListDetailScreen> {
 
   Widget _itemRow(ListItemEntity item, String lang) {
     final theme = Theme.of(context);
-    final myId = ref.watch(currentUserProvider).valueOrNull?.id;
+    final myId = ref.watch(currentUserProvider).value?.id;
     final mine = item.addedBy == myId;
-    final me = ref.watch(myProfileProvider).valueOrNull?.username;
-    final partner = ref.watch(partnerProfileProvider).valueOrNull?.username;
+    final me = ref.watch(myProfileProvider).value?.username;
+    final partner = ref.watch(partnerProfileProvider).value?.username;
     final author = (mine ? me : partner)?.trim() ?? '';
     final couple = CoupleColors.of(context);
     final tint = mine ? theme.colorScheme.primary : couple.partner;

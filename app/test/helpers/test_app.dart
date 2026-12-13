@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
@@ -210,6 +212,7 @@ Future<void> pumpScreen(
 }) async {
   await tester.pumpWidget(
     ProviderScope(
+      retry: noProviderRetry,
       overrides: [...?deps?.overrides, ...overrides],
       child: MaterialApp(
         theme: testTheme,
@@ -239,6 +242,7 @@ Future<GoRouter> pumpRouter(
   addTearDown(router.dispose);
   await tester.pumpWidget(
     ProviderScope(
+      retry: noProviderRetry,
       overrides: [...?deps?.overrides, ...overrides],
       child: MaterialApp.router(
         theme: testTheme,

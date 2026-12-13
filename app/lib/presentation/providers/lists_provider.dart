@@ -11,14 +11,14 @@ final listsRepositoryProvider = Provider<ListsRepository>((ref) {
 
 /// The couple's lists, oldest first, live.
 final sharedListsProvider = StreamProvider<List<SharedListEntity>>((ref) {
-  final couple = ref.watch(myCoupleProvider).valueOrNull;
+  final couple = ref.watch(myCoupleProvider).value;
   if (couple == null || !couple.isPaired) return Stream.value(const []);
   return ref.watch(listsRepositoryProvider).watchLists();
 });
 
 /// Every item of every list, live.
 final allListItemsProvider = StreamProvider<List<ListItemEntity>>((ref) {
-  final couple = ref.watch(myCoupleProvider).valueOrNull;
+  final couple = ref.watch(myCoupleProvider).value;
   if (couple == null || !couple.isPaired) return Stream.value(const []);
   return ref.watch(listsRepositoryProvider).watchItems();
 });
@@ -28,7 +28,7 @@ final listItemsProvider = Provider.family<List<ListItemEntity>, String>((
   ref,
   listId,
 ) {
-  final items = ref.watch(allListItemsProvider).valueOrNull ?? const [];
+  final items = ref.watch(allListItemsProvider).value ?? const [];
   return orderItems(items.where((i) => i.listId == listId));
 });
 

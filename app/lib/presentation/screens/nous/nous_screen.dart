@@ -33,7 +33,7 @@ class NousScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(myProfileProvider).valueOrNull;
+    final profile = ref.watch(myProfileProvider).value;
     final lang = profile?.language ?? 'fr';
     final since = ref.watch(togetherSinceProvider);
     final paired = profile?.hasPartner ?? false;
@@ -318,13 +318,12 @@ class _PingSectionState extends ConsumerState<_PingSection> {
     final theme = Theme.of(context);
     final lang = widget.lang;
     final partnerPing = ref.watch(partnerLastPingProvider);
-    final partnerName = ref.watch(partnerProfileProvider).valueOrNull?.username;
+    final partnerName = ref.watch(partnerProfileProvider).value?.username;
     final name = (partnerName?.trim().isNotEmpty ?? false)
         ? partnerName!.trim()
         : nousPartnerFallback(lang);
     final words =
-        (ref.watch(noteWordsProvider).valueOrNull ?? NoteWords.defaults())
-            .shown;
+        (ref.watch(noteWordsProvider).value ?? NoteWords.defaults()).shown;
     ref.watch(minuteTickProvider);
     final now = ref.watch(clockProvider)();
 
@@ -547,7 +546,7 @@ class _ListsPreview extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final lists = ref.watch(sharedListsProvider).valueOrNull ?? const [];
+    final lists = ref.watch(sharedListsProvider).value ?? const [];
 
     Widget row(String title, String trailing, VoidCallback onTap) {
       return InkWell(

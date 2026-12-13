@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:nousdeux/core/config/app_config.dart';
 import 'package:nousdeux/core/constants/app_strings.dart';
 import 'package:nousdeux/core/l10n/app_languages.dart';
@@ -66,6 +67,7 @@ Future<void> _start() async {
 
   runApp(
     ProviderScope(
+      retry: noProviderRetry,
       overrides: [localNotificationsProvider.overrideWithValue(notifications)],
       child: const MainApp(),
     ),
@@ -138,7 +140,7 @@ class _FcmRegistrationState extends ConsumerState<_FcmRegistration> {
 
   @override
   Widget build(BuildContext context) {
-    final user = ref.watch(currentUserProvider).valueOrNull;
+    final user = ref.watch(currentUserProvider).value;
     if (user == null) {
       _registered = false;
     } else if (!_registered) {

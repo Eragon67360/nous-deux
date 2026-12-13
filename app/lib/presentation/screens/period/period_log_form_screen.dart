@@ -70,7 +70,7 @@ class _PeriodLogFormScreenState extends ConsumerState<PeriodLogFormScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(

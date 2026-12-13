@@ -39,7 +39,7 @@ class _PairingScanScreenState extends ConsumerState<PairingScanScreen> {
     final result = await repo.joinByCode(code);
     if (!mounted) return;
     final lang =
-        ref.read(myProfileProvider).valueOrNull?.language ??
+        ref.read(myProfileProvider).value?.language ??
         ref.read(deviceLanguageProvider) ??
         'fr';
     final failure = result.failure;
@@ -58,7 +58,7 @@ class _PairingScanScreenState extends ConsumerState<PairingScanScreen> {
   @override
   Widget build(BuildContext context) {
     final lang =
-        ref.watch(myProfileProvider).valueOrNull?.language ??
+        ref.watch(myProfileProvider).value?.language ??
         ref.watch(deviceLanguageProvider) ??
         'fr';
     return Scaffold(

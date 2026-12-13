@@ -22,7 +22,7 @@ class PartnerCycleView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final partner = ref.watch(partnerProfileProvider).valueOrNull;
+    final partner = ref.watch(partnerProfileProvider).value;
     final name = cyclePartnerName(lang, partner?.username);
     final stats = ref.watch(partnerCycleStatsProvider);
     final checkin = ref.watch(partnerTodayCheckinProvider);
@@ -226,7 +226,7 @@ class _ReminderSwitch extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
-    final enabled = ref.watch(partnerReminderEnabledProvider).valueOrNull;
+    final enabled = ref.watch(partnerReminderEnabledProvider).value;
     final day = ref.watch(partnerReminderDayProvider);
     return SwitchListTile.adaptive(
       contentPadding: EdgeInsets.zero,

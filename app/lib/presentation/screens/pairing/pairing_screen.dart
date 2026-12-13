@@ -38,7 +38,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen> {
     setState(() => _creating = false);
     if (result.failure != null) {
       final lang =
-          ref.read(myProfileProvider).valueOrNull?.language ??
+          ref.read(myProfileProvider).value?.language ??
           ref.read(deviceLanguageProvider) ??
           'fr';
       setState(() => _error = result.failure!.message ?? pairingError(lang));
@@ -53,7 +53,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final lang =
-        ref.watch(myProfileProvider).valueOrNull?.language ??
+        ref.watch(myProfileProvider).value?.language ??
         ref.watch(deviceLanguageProvider) ??
         'fr';
     return Scaffold(

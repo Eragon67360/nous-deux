@@ -4,7 +4,7 @@ publish_to: "none"
 version: 0.3.6+30
 
 environment:
-  sdk: ^3.10.8
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
@@ -13,65 +13,68 @@ dependencies:
     sdk: flutter
 
   # Icons library
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
 
   # Core
-  flutter_riverpod: ^2.6.1
-  riverpod_annotation: ^2.6.1
-  supabase_flutter: ^2.8.4
+  flutter_riverpod: ^3.5.0
+  supabase_flutter: ^2.18.5
 
   # Auth
-  google_sign_in: ^6.2.2
-  crypto: ^3.0.7
-  sign_in_with_apple: ^6.1.3
+  google_sign_in: ^7.2.0
+  crypto: ^3.0.8
+  sign_in_with_apple: ^8.2.0
 
   # Calendar
   device_calendar: ^4.3.3
 
   # Ambient brightness (Android; iOS uses time-of-day fallback)
-  light: ^4.1.0
+  light: ^5.0.0
 
   # Location
-  geolocator: ^13.0.2
-  latlong2: ^0.9.1
-  maplibre_gl: ^0.27.1
+  geolocator: ^14.2.0
+  latlong2: ^0.10.1
+  maplibre_gl: ^0.28.1
 
   # Notifications
-  firebase_core: ^4.14.0
-  firebase_messaging: ^16.7.0
-  flutter_local_notifications: ^18.0.1
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  flutter_local_notifications: ^23.0.4
 
   # Navigation
-  go_router: ^14.6.2
+  go_router: ^18.2.0
 
   # UI/UX
-  flutter_svg: ^2.0.14+1
+  flutter_svg: ^2.5.1
   qr_flutter: ^4.1.0
-  mobile_scanner: ^7.0.0
+  mobile_scanner: ^7.5.1
 
   # Utilities
-  http: ^1.2.2
-  intl: ^0.20.2
-  timezone: ^0.9.4
-  permission_handler: ^11.3.1
-  shared_preferences: ^2.3.3
-  url_launcher: ^6.3.0
-  package_info_plus: ^9.0.1
-  image_picker: ^1.0.7
-  flutter_secure_storage: ^9.2.4
-  uuid: ^4.5.1
-  equatable: ^2.0.7
-  sentry_flutter: ^9.30.1
+  http: ^1.7.0
+  intl: ^0.20.3
+  timezone: ^0.11.2
+  permission_handler: ^13.1.1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  package_info_plus: ^10.2.2
+  image_picker: ^1.2.4
+  flutter_secure_storage: ^11.2.0
+  uuid: ^4.7.0
+  equatable: ^3.0.0
+  sentry_flutter: ^10.8.0
   flutter_timezone: ^5.1.1
-  in_app_update: ^4.2.5
+  in_app_update: ^5.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  riverpod_generator: ^2.6.3
-  build_runner: ^2.4.14
-  flutter_launcher_icons: ^0.14.3
+  flutter_launcher_icons: ^0.14.4
+
+dependency_overrides:
+  # device_calendar 4.3.3 (its latest, 2024) still asks for timezone ^0.9. It
+  # only uses TZDateTime, local and initializeTimeZones, which 0.11 keeps, and
+  # flutter_local_notifications 19+ needs the newer timezone.
+  timezone: ^0.11.2
 
 flutter:
   uses-material-design: true

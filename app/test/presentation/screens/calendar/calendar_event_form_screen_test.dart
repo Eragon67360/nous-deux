@@ -90,8 +90,9 @@ void main() {
       );
 
       expect(find.text(calendarEventNew('en')), findsOneWidget);
-      expect(find.text('Mar 14, 2026 4:00 PM'), findsOneWidget);
-      expect(find.text('Mar 14, 2026 5:00 PM'), findsOneWidget);
+      // intl 0.20.3 (CLDR) puts a narrow no-break space before AM/PM.
+      expect(find.text('Mar 14, 2026 4:00\u202fPM'), findsOneWidget);
+      expect(find.text('Mar 14, 2026 5:00\u202fPM'), findsOneWidget);
     });
 
     testWidgets('an empty or blank title is refused', (tester) async {

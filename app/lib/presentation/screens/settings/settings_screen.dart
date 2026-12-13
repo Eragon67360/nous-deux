@@ -38,7 +38,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(myProfileProvider);
-    final lang = profileAsync.valueOrNull?.language ?? 'fr';
+    final lang = profileAsync.value?.language ?? 'fr';
     final avatarState = ref.watch(avatarControllerProvider);
 
     return Scaffold(
@@ -583,7 +583,7 @@ class _PermissionsListBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final permsAsync = ref.watch(permissionsProvider);
     final theme = Theme.of(context);
 
@@ -667,7 +667,7 @@ class _TracksCycleSwitch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(myProfileProvider).valueOrNull;
+    final profile = ref.watch(myProfileProvider).value;
     final lang = profile?.language ?? 'fr';
     final theme = Theme.of(context);
     return SwitchListTile.adaptive(
@@ -703,7 +703,7 @@ class _TracksCycleSwitch extends ConsumerWidget {
             .deleteAllMyData();
         if (failure != null) return say(cycleSaveFailed(lang));
         // « Tout supprimer » includes the pill, health data too.
-        if (ref.read(pillSettingsProvider).valueOrNull != null) {
+        if (ref.read(pillSettingsProvider).value != null) {
           final pillFailure = await ref
               .read(pillRepositoryProvider)
               .stopTracking();
@@ -740,7 +740,7 @@ class _LocationSharingSwitchBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final theme = Theme.of(context);
     final coupleAsync = ref.watch(myCoupleProvider);
     final locationAsync = ref.watch(myLocationSharingProvider);
@@ -853,7 +853,7 @@ class _LeaveCoupleSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final coupleAsync = ref.watch(myCoupleProvider);
 
     return coupleAsync.when(
@@ -982,7 +982,7 @@ class _DeleteAccountTileState extends ConsumerState<_DeleteAccountTile> {
 
   Future<void> _confirmAndDelete() async {
     final lang = widget.lang;
-    final paired = ref.read(myCoupleProvider).valueOrNull?.isPaired ?? false;
+    final paired = ref.read(myCoupleProvider).value?.isPaired ?? false;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) {
@@ -1034,7 +1034,7 @@ class _NotificationSwitchesBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final theme = Theme.of(context);
     final periodEnabled = ref.watch(partnerReminderEnabledProvider);
     final calendarEnabled = ref.watch(calendarPrefsProvider);
@@ -1085,7 +1085,7 @@ class _NewsTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     final unread = ref.watch(unreadAnnouncementsCountProvider);
     final theme = Theme.of(context);
     return _SettingsTile(
@@ -1126,9 +1126,9 @@ class _PillTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(myProfileProvider).valueOrNull;
+    final profile = ref.watch(myProfileProvider).value;
     final pill = ref.watch(pillSettingsProvider);
-    final tracking = pill.valueOrNull != null;
+    final tracking = pill.value != null;
     // Offered to cycle trackers; once on, reachable whatever the cycle.
     if (profile == null || (profile.tracksCycle != true && !tracking)) {
       return const SizedBox.shrink();
@@ -1157,7 +1157,7 @@ class _FeedbackTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final lang = ref.watch(myProfileProvider).valueOrNull?.language ?? 'fr';
+    final lang = ref.watch(myProfileProvider).value?.language ?? 'fr';
     return _SettingsTile(
       icon: Icons.mail_outline,
       title: settingsFeedback(lang),
@@ -1196,7 +1196,7 @@ class _NewsPushSwitch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final profile = ref.watch(myProfileProvider).valueOrNull;
+    final profile = ref.watch(myProfileProvider).value;
     final lang = profile?.language ?? 'fr';
     final theme = Theme.of(context);
     return SwitchListTile.adaptive(

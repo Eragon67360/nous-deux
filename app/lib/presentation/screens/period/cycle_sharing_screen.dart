@@ -36,7 +36,7 @@ class _CycleSharingScreenState extends ConsumerState<CycleSharingScreen> {
         _cycle = before.cycle;
         _checkins = before.checkins;
       });
-      final lang = ref.read(myProfileProvider).valueOrNull?.language ?? 'fr';
+      final lang = ref.read(myProfileProvider).value?.language ?? 'fr';
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(cycleSaveFailed(lang))));
@@ -49,11 +49,11 @@ class _CycleSharingScreenState extends ConsumerState<CycleSharingScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final profile = ref.watch(myProfileProvider).valueOrNull;
+    final profile = ref.watch(myProfileProvider).value;
     final lang = profile?.language ?? 'fr';
     final name = cyclePartnerName(
       lang,
-      ref.watch(partnerProfileProvider).valueOrNull?.username,
+      ref.watch(partnerProfileProvider).value?.username,
     );
     final cycle = _cycle ?? profile?.shareCycle ?? true;
     final checkins = _checkins ?? profile?.shareCheckins ?? true;

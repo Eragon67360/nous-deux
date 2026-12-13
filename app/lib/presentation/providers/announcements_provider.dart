@@ -15,7 +15,7 @@ final announcementsRepositoryProvider = Provider<AnnouncementsRepository>(
 final announcementsProvider = FutureProvider<List<AnnouncementEntity>>((
   ref,
 ) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return const [];
   final list = await ref
       .watch(announcementsRepositoryProvider)
@@ -27,8 +27,8 @@ final announcementsProvider = FutureProvider<List<AnnouncementEntity>>((
 /// dot on the avatar and in Paramètres. 0 while they load, when they can't,
 /// or without a last-read time.
 final unreadAnnouncementsCountProvider = Provider<int>((ref) {
-  final seenAt = ref.watch(myProfileProvider).valueOrNull?.announcementsSeenAt;
-  final list = ref.watch(announcementsProvider).valueOrNull;
+  final seenAt = ref.watch(myProfileProvider).value?.announcementsSeenAt;
+  final list = ref.watch(announcementsProvider).value;
   if (seenAt == null || list == null) return 0;
   return list.where((a) => a.sentAt.isAfter(seenAt)).length;
 });
@@ -37,8 +37,8 @@ final unreadAnnouncementsCountProvider = Provider<int>((ref) {
 /// profile. Writes nothing when nothing is newer than the last read.
 final markAnnouncementsReadProvider = Provider<Future<void> Function()>((ref) {
   return () async {
-    final list = ref.read(announcementsProvider).valueOrNull;
-    final profile = ref.read(myProfileProvider).valueOrNull;
+    final list = ref.read(announcementsProvider).value;
+    final profile = ref.read(myProfileProvider).value;
     if (list == null || list.isEmpty || profile == null) return;
     final newest = list.first.sentAt;
     final seenAt = profile.announcementsSeenAt;

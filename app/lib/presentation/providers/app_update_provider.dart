@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:nousdeux/core/services/feedback_mail.dart';
@@ -32,7 +33,7 @@ typedef UpdateFacts = ({
 /// people). Invalidate it to check again (the app resumed); the screen keeps
 /// the previous answer meanwhile.
 final updateFactsProvider = FutureProvider<UpdateFacts?>((ref) async {
-  final user = ref.watch(currentUserProvider).valueOrNull;
+  final user = ref.watch(currentUserProvider).value;
   if (user == null) return null;
   final isIos = defaultTargetPlatform == TargetPlatform.iOS;
   final installed = int.tryParse(await ref.watch(appBuildProvider.future));
@@ -83,7 +84,7 @@ final updateLaterTappedProvider = StateProvider<String?>((ref) => null);
 
 /// The screen to show over the app, if any (docs/UPDATE_SCREEN.md).
 final updateOfferProvider = Provider<UpdateOffer?>((ref) {
-  final facts = ref.watch(updateFactsProvider).valueOrNull;
+  final facts = ref.watch(updateFactsProvider).value;
   if (facts == null) return null;
   return decideUpdate(
     installed: facts.installed,

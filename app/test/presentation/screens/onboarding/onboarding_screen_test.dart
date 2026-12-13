@@ -104,7 +104,7 @@ void main() {
     container.listen(myProfileProvider, (_, _) {});
     await tester.pumpAndSettle();
     expect(
-      container.read(myProfileProvider).valueOrNull?.hasCompletedOnboarding,
+      container.read(myProfileProvider).value?.hasCompletedOnboarding,
       isFalse,
     );
     final loadsBefore = deps.profiles.getOrCreateCalls;
@@ -115,7 +115,7 @@ void main() {
 
     expect(deps.profiles.getOrCreateCalls, greaterThan(loadsBefore));
     expect(
-      container.read(myProfileProvider).valueOrNull?.hasCompletedOnboarding,
+      container.read(myProfileProvider).value?.hasCompletedOnboarding,
       isTrue,
     );
   });

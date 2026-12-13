@@ -346,7 +346,7 @@ final pillReminderSyncProvider = FutureProvider<void>((ref) async {
   final settings = await ref.watch(pillSettingsProvider.future);
   final days = await ref.watch(pillWeekProvider.future);
   final lang = ref.watch(
-    myProfileProvider.select((p) => p.valueOrNull?.language ?? 'fr'),
+    myProfileProvider.select((p) => p.value?.language ?? 'fr'),
   );
   try {
     // The partner's "today" follows the phone: save a new zone, alone (these

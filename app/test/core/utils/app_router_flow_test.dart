@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:nousdeux/core/utils/provider_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -21,7 +22,10 @@ import '../../helpers/test_app.dart';
 // profile changes, which the redirect tests (app_router_test.dart) can't see.
 
 Future<ProviderContainer> _pumpApp(WidgetTester tester, TestDeps deps) async {
-  final container = ProviderContainer(overrides: deps.overrides);
+  final container = ProviderContainer(
+    retry: noProviderRetry,
+    overrides: deps.overrides,
+  );
   addTearDown(container.dispose);
   await tester.pumpWidget(
     UncontrolledProviderScope(

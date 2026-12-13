@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -1187,14 +1188,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String cycleSelfTip(String phase) {
     String _temp0 = intl.Intl.selectLogic(phase, {
-      'menstrual':
-          'Heat, rest and water often help during your period. Pain that stops you from living normally is worth a doctor\'s opinion.',
-      'follicular':
-          'Energy often rises after your period: a good time for things that need drive.',
-      'ovulation':
-          'Around ovulation many feel at their best. Slight discomfort on one side of the belly can happen too.',
-      'luteal':
-          'Late in the cycle, lighter sleep and lower energy are common. Nothing unusual.',
+      'menstrual': 'Heat, rest and water often help during your period. Pain that stops you from living normally is worth a doctor\'s opinion.',
+      'follicular': 'Energy often rises after your period: a good time for things that need drive.',
+      'ovulation': 'Around ovulation many feel at their best. Slight discomfort on one side of the belly can happen too.',
+      'luteal': 'Late in the cycle, lighter sleep and lower energy are common. Nothing unusual.',
       'other': '',
     });
     return '$_temp0';
@@ -1837,8 +1834,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String pillPackTypeNote(String type) {
     String _temp0 = intl.Intl.selectLogic(type, {
       'p21x7': '21 pills, then 7 days off with no reminder.',
-      'p28':
-          '28 pills with no break, hormone-free ones too if your pack has them.',
+      'p28': '28 pills with no break, hormone-free ones too if your pack has them.',
       'other': 'One pill every day, with no break.',
     });
     return '$_temp0';
